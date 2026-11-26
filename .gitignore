@@ -1,0 +1,15 @@
+auth-api/target/
+products-api/node_modules/
+users-api/__pycache__/
+users-api/*.pyc
+orders-api/orders-api
+
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+.env
+*.log
+.DS_Store
+Thumbs.db
