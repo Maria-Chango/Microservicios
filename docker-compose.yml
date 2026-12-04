@@ -5,10 +5,12 @@ services:
     ports:
       - "8000:8000"
     environment:
-      - DB_PATH=/app/data/users.db
+      - DB_ENGINE=sqlite
+      - SQLITE_PATH=/data/users.db
+      - DYNAMODB_TABLE=users_table
+      - AWS_REGION=us-east-1
     volumes:
-      - users_data:/app/data
-    restart: unless-stopped
+      - users_data:/data
 
   auth-api:
     build: ./auth-api
@@ -16,10 +18,12 @@ services:
     ports:
       - "8001:8001"
     environment:
-      - DB_PATH=/app/data/auth.db
+      - DB_ENGINE=sqlite
+      - SQLITE_PATH=/data/auth.db
+      - DYNAMODB_TABLE=auth_table
+      - AWS_REGION=us-east-1
     volumes:
-      - auth_data:/app/data
-    restart: unless-stopped
+      - auth_data:/data
 
   orders-api:
     build: ./orders-api
@@ -27,10 +31,12 @@ services:
     ports:
       - "8002:8002"
     environment:
-      - DB_PATH=/app/data/orders.db
+      - DB_ENGINE=sqlite
+      - SQLITE_PATH=/data/orders.db
+      - DYNAMODB_TABLE=orders_table
+      - AWS_REGION=us-east-1
     volumes:
-      - orders_data:/app/data
-    restart: unless-stopped
+      - orders_data:/data
 
   products-api:
     build: ./products-api
@@ -38,10 +44,12 @@ services:
     ports:
       - "8003:8003"
     environment:
-      - DB_PATH=/app/data/products.db
+      - DB_ENGINE=sqlite
+      - SQLITE_PATH=/data/products.db
+      - DYNAMODB_TABLE=products_table
+      - AWS_REGION=us-east-1
     volumes:
-      - products_data:/app/data
-    restart: unless-stopped
+      - products_data:/data
 
 volumes:
   users_data:

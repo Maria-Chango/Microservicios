@@ -13,3 +13,14 @@ orders-api/orders-api
 *.log
 .DS_Store
 Thumbs.db
+
+.env
+.env.*
+*.db
+*.sqlite
+*.sqlite3
+__pycache__/
+*.pyc
+node_modules/
+target/
+.DS_Store
